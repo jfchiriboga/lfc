@@ -547,6 +547,10 @@
         <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
       </div>
       <div class="form-row">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="tu@empresa.com" required>
+      </div>
+      <div class="form-row">
         <label for="marca">Marca</label>
         <input id="marca" name="marca" type="text" placeholder="Nombre de tu marca">
       </div>
@@ -611,10 +615,14 @@
     btn.textContent = 'Enviando…';
 
     var fd = new FormData(form);
+    var senderEmail = fd.get('email') || '';
     var templateParams = {
       name: fd.get('nombre') || '',
       time: new Date().toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' }),
+      email: senderEmail,
+      reply_to: senderEmail,
       message:
+        'Email: ' + senderEmail + '\n' +
         'Marca: ' + (fd.get('marca') || '—') + '\n' +
         'Vertical: ' + (fd.get('vertical') || '—') + '\n\n' +
         (fd.get('mensaje') || '')
