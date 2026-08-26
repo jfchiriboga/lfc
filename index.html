@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LFC — like, follow & connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --magenta:#FF00C2;
+    --orange:#FF7A0A;
+    --plum:#C800A1;
+    --plum-muted:#7A2060;
+    --rose-muted:#C060A0;
+    --rose-faint:#D0A0C0;
+    --night:#0D0010;
+    --night2:#1A0020;
+    --ink:#3D0030;
+    --white:#FFFFFF;
+    --offwhite:#FFF0FA;
+    --muted:#7A2060;
+    --muted-lt:rgba(255,255,255,0.72);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--offwhite);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Montserrat',sans-serif;
+    letter-spacing:-0.02em;
+    font-weight:700;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--magenta);color:#fff;}
+  img{display:block;max-width:100%;}
+
+  /* ═══ NAV ═══ */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 5vw;
+    backdrop-filter:blur(16px) saturate(140%);
+    background:rgba(237,233,228,0.72);
+    border-bottom:1px solid rgba(61,0,48,0.08);
+  }
+  .nav-brand{display:flex;align-items:center;gap:10px;}
+  .nav-mark{width:26px;height:26px;}
+  .nav-mark svg{width:100%;height:100%;}
+  .nav-word{font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.01em;color:var(--ink);}
+  .navlinks{display:flex;gap:34px;font-size:14.5px;font-weight:600;}
+  .navlinks a{color:var(--muted);transition:color .2s;position:relative;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--magenta),var(--orange));transition:width .25s;}
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{background:linear-gradient(100deg,var(--magenta),var(--orange));color:#fff;padding:10px 22px;border-radius:100px;font-size:14px;font-weight:700;}
+  @media (max-width:840px){.navlinks{display:none;}}
+
+  /* ═══ HERO (gradient cover — matches deck slide 1/2) ═══ */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:120px 6vw 80px;
+    position:relative;
+    background:linear-gradient(135deg,var(--magenta) 0%, var(--orange) 55%, var(--plum) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 55%);
+    pointer-events:none;
+  }
+  .hero-mark{
+    width:96px;height:96px;margin-bottom:36px;
+    animation:pulse-in 1s ease-out;
+  }
+  .hero-mark svg{width:100%;height:100%;}
+  @keyframes pulse-in{from{opacity:0;transform:scale(0.7);}to{opacity:1;transform:scale(1);}}
+
+  .hero-word{
+    font-size:clamp(64px,14vw,168px);
+    color:#fff;
+    line-height:0.9;
+    font-weight:800;
+  }
+  .hero-tag{
+    margin-top:20px;
+    font-size:clamp(17px,2.4vw,26px);
+    color:rgba(255,255,255,0.92);
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .hero-tag b{font-weight:700;}
+  .hero-desc{
+    margin-top:30px;max-width:560px;
+    font-size:16px;line-height:1.65;color:rgba(255,255,255,0.85);
+  }
+  .hero-actions{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;justify-content:center;}
+  .btn-white{
+    background:#fff;color:var(--ink);padding:15px 30px;border-radius:100px;font-weight:700;font-size:15px;
+    transition:transform .2s;
+  }
+  .btn-white:hover{transform:translateY(-2px);}
+  .btn-outline{
+    padding:15px 30px;border-radius:100px;font-weight:700;font-size:15px;color:#fff;
+    border:1.5px solid rgba(255,255,255,0.55);
+    transition:border-color .2s, background .2s;
+  }
+  .btn-outline:hover{background:rgba(255,255,255,0.12);border-color:#fff;}
+
+  .scroll-cue{
+    position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+    font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+    color:rgba(255,255,255,0.7);font-weight:700;
+  }
+
+  /* ═══ SECTION SHELLS ═══ */
+  .s-cream{background:var(--offwhite);color:var(--ink);}
+  .s-navy{
+    background:#0D0010;
+    color:#fff;
+    position:relative;
+  }
+  .s-navy::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(35% 45% at 15% 30%, rgba(255,0,194,.22) 0%, transparent 65%),
+      radial-gradient(40% 50% at 85% 70%, rgba(200,0,161,.32) 0%, transparent 65%),
+      radial-gradient(36% 40% at 50% 100%, rgba(255,122,10,.18) 0%, transparent 65%),
+      linear-gradient(180deg, #0D0010 0%, #1A0020 100%);
+  }
+  .s-navy > *{position:relative;z-index:1;}
+  .s-white{background:#fff;color:var(--ink);}
+  .section-pad{padding:120px 6vw;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12.5px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;
+    margin-bottom:22px;color:var(--magenta);
+  }
+  .s-navy .eyebrow{color:var(--magenta);}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .section-head{max-width:660px;margin-bottom:60px;}
+  .section-head h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;}
+  .section-head p{margin-top:18px;font-size:17px;line-height:1.6;color:var(--muted);max-width:520px;}
+  .s-navy .section-head p{color:rgba(255,255,255,0.68);}
+
+  /* ═══ STATS (from deck slide 4) ═══ */
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px;}
+  @media (max-width:900px){.stats-row{grid-template-columns:repeat(2,1fr);}}
+  .stat-card{
+    background:#fff;border-radius:20px;padding:32px 26px;
+    box-shadow:0 8px 30px -12px rgba(61,0,48,0.12);
+  }
+  .stat-num{font-family:'Montserrat',sans-serif;font-weight:800;font-size:44px;
+    background:linear-gradient(100deg,var(--magenta),var(--orange));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat-label{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.5;}
+  .stat-source{margin-top:36px;font-size:12.5px;color:var(--muted);}
+
+  /* ═══ CONTENT FRAMEWORK (deck slide 8) ═══ */
+  .framework-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:10px;position:relative;}
+  @media (max-width:900px){.framework-row{grid-template-columns:1fr;gap:28px;}}
+  .fw-step{padding:34px 30px;position:relative;}
+  .fw-step:not(:last-child)::after{
+    content:'→';position:absolute;right:-6px;top:50%;transform:translateY(-50%);
+    font-size:22px;color:rgba(255,255,255,0.3);
+  }
+  @media (max-width:900px){.fw-step:not(:last-child)::after{display:none;}}
+  .fw-num{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--magenta);margin-bottom:16px;}
+  .fw-step h3{font-size:22px;color:#fff;margin-bottom:12px;}
+  .fw-step p{font-size:14.5px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:16px;}
+  .fw-tag{display:inline-block;font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;background:rgba(255,255,255,0.08);color:var(--magenta);}
+
+  /* ═══ SERVICIOS (deck slide 17 — real 6 categories) ═══ */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:#fff;border-radius:22px;padding:34px 28px;
+    border:1px solid rgba(61,0,48,0.06);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .service-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px -14px rgba(61,0,48,0.18);}
+  .service-num{
+    font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;
+    color:var(--magenta);margin-bottom:16px;
+  }
+  .service-card h3{font-size:20px;margin-bottom:12px;}
+  .service-list{list-style:none;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px;line-height:1.5;}
+  .service-list li::before{content:'— ';color:var(--muted);}
+
+  /* ═══ PAQUETES ═══ */
+  .packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.packages-grid{grid-template-columns:1fr;}}
+  .package-card{
+    background:#fff;border-radius:22px;padding:36px 30px;
+    border:1px solid rgba(61,0,48,0.06);
+    display:flex;flex-direction:column;
+  }
+  .package-highlight{
+    border:1.5px solid var(--magenta);
+    box-shadow:0 20px 46px -20px rgba(255,0,194,0.35);
+  }
+  .package-tag{
+    font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--magenta);margin-bottom:14px;
+  }
+  .package-card h3{font-family:'Montserrat',sans-serif;font-size:26px;margin-bottom:10px;}
+  .package-sub{font-size:14.5px;color:var(--muted);line-height:1.55;margin-bottom:20px;}
+  .package-includes{
+    font-size:12.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--ink);margin-bottom:12px;
+  }
+  .package-card .service-list{margin-bottom:6px;}
+  .package-addons{
+    margin-top:18px;padding-top:16px;border-top:1px solid rgba(61,0,48,0.08);
+    font-size:13px;color:var(--muted);font-style:italic;
+  }
+
+  /* ═══ CASOS DE ÉXITO ═══ */
+  .cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.cases-grid{grid-template-columns:1fr;}}
+  .case-card{
+    border-radius:22px;padding:32px 26px;min-height:260px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    position:relative;overflow:hidden;color:#fff;
+  }
+  .case-1{background:linear-gradient(140deg,var(--magenta),var(--plum));}
+  .case-2{background:linear-gradient(140deg,var(--orange),var(--plum));}
+  .case-3{background:linear-gradient(140deg,var(--night),var(--night2));}
+  .case-vertical{font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.75);}
+  .case-metric{font-family:'Montserrat',sans-serif;font-size:48px;font-weight:800;margin:16px 0 4px;}
+  .case-card h4{font-size:18px;margin-top:14px;}
+  .case-desc{font-size:14px;color:rgba(255,255,255,0.78);line-height:1.55;margin-top:6px;}
+
+  /* ═══ CONTACTO ═══ */
+  .contact-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;}
+  @media (max-width:900px){.contact-wrap{grid-template-columns:1fr;}}
+  .contact-info h2{font-size:clamp(32px,4.6vw,50px);line-height:1.06;margin-bottom:22px;}
+  .contact-info p{color:var(--muted);font-size:16px;line-height:1.6;margin-bottom:34px;max-width:440px;}
+  .contact-detail{display:flex;flex-direction:column;gap:16px;}
+  .contact-detail span, .contact-detail a{font-size:15px;font-weight:600;display:flex;gap:10px;}
+  .contact-detail .lbl{color:var(--muted);font-weight:500;width:88px;flex-shrink:0;}
+
+  .form-card{background:#fff;border-radius:22px;padding:36px;border:1px solid rgba(61,0,48,0.07);box-shadow:0 20px 50px -20px rgba(61,0,48,0.15);}
+  .form-row{margin-bottom:18px;display:flex;flex-direction:column;gap:7px;}
+  .form-row label{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+  .form-row input, .form-row textarea, .form-row select{
+    background:var(--offwhite);border:1px solid rgba(61,0,48,0.1);border-radius:11px;
+    padding:12px 15px;font-family:'Montserrat',sans-serif;font-size:14.5px;color:var(--ink);outline:none;
+    transition:border-color .2s;
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus{border-color:var(--magenta);}
+  .form-row textarea{resize:vertical;min-height:86px;}
+  .form-submit{
+    width:100%;padding:15px;border-radius:100px;border:none;cursor:pointer;
+    background:linear-gradient(100deg,var(--magenta),var(--orange));color:#fff;font-weight:800;font-size:15px;
+    transition:transform .2s;
+  }
+  .form-submit:hover{transform:translateY(-2px);}
+
+  footer{
+    background:var(--night2);color:rgba(255,255,255,0.6);
+    padding:44px 6vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  }
+  .footer-brand{display:flex;align-items:center;gap:8px;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;}
+  .footer-mark{width:18px;height:18px;}
+  .footer-mark svg{width:100%;height:100%;}
+  footer .fine{font-size:13px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .hero-mark{animation:none;}
+    .btn-white:hover,.form-submit:hover,.service-card:hover{transform:none;}
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:2px solid var(--magenta);outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable inline SVG of the LFC connect mark (vector, not the raster logo) -->
+<svg style="display:none" id="mark-def">
+  <symbol id="lfc-mark" viewBox="0 0 100 100">
+    <path d="M 78 32 A 28 28 0 1 0 78 68 L 78 60 A 20 20 0 1 1 78 40 Z" fill="currentColor"/>
+    <circle cx="52" cy="50" r="10" fill="currentColor"/>
+    <rect x="52" y="46" width="26" height="8" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-mark"><svg viewBox="0 0 100 100" style="color:#FF00C2"><use href="#lfc-mark" xlink:href="#lfc-mark"/></svg></div>
+    <span class="nav-word">LFC</span>
+  </div>
+  <div class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#casos">Casos de éxito</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="#contacto" class="nav-cta">Hablemos</a>
+</nav>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<section id="home" class="hero">
+  <div class="hero-mark"><svg viewBox="0 0 100 100" style="color:#ffffff"><use href="#lfc-mark" xlink:href="#lfc-mark"/></svg></div>
+  <h1 class="hero-word">LFC</h1>
+  <p class="hero-tag">like, <b>follow</b> & connect</p>
+  <p class="hero-desc">Los creadores de contenido son las nuevas voces de confianza. Conectamos tu marca con ellos a través de contenido diseñado para performance — no solo para alcance.</p>
+  <div class="hero-actions">
+    <a href="#contacto" class="btn-white">Empieza tu campaña</a>
+    <a href="#servicios" class="btn-outline">Ver servicios</a>
+  </div>
+  <span class="scroll-cue">Scroll ↓</span>
+</section>
+
+<!-- ══════════════════ POR QUÉ (stats — deck slide 4) ══════════════════ -->
+<section class="section-pad s-cream">
+  <div class="section-head">
+    <span class="eyebrow"><span class="dot"></span>Por qué influencer marketing</span>
+    <h2>Desde siempre confiamos en personas, no en anuncios</h2>
+    <p>Ese comportamiento se refleja también en el contenido con influenciadores, que genera más engagement que la publicidad tradicional.</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">69%</div>
+      <div class="stat-label">de personas confía en amistades o familia para tomar decisiones de compra</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">8.8x</div>
+      <div class="stat-label">más interacciones en contenido de influenciadores que en contenido de marca</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">60%</div>
+      <div class="stat-label">de reducción de CPC en anuncios con contenido de influencers vs. creatividad tradicional</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">28%</div>
+      <div class="stat-label">mayor consideración de compra tras ver una pieza "TikTok first" vs. una tradicional</div>
+    </div>
+  </div>
+  <p class="stat-source">Fuentes: TGI · Statista, 2024 · TikTok · Meta Advertising Report, 2024</p>
+</section>
+
+<!-- ══════════════════ FRAMEWORK DE CONTENIDO (deck slide 8) ══════════════════ -->
+<section class="section-pad s-navy">
+  <div class="section-head">
+    <span class="eyebrow"><span class="dot"></span>Nuestro enfoque</span>
+    <h2>El contenido de los influenciadores como motor creativo y de performance</h2>
+    <p>Una misma pieza, tres etapas — cada una con su propio objetivo dentro del funnel.</p>
+  </div>
+  <div class="framework-row">
+    <div class="fw-step">
+      <div class="fw-num">Pieza madre (hero)</div>
+      <h3>Inspirar y conectar</h3>
+      <p>Creada por el influenciador con narrativa propia y ADN de marca. Reel original, video testimonial, challenge, review.</p>
+      <span class="fw-tag">Objetivo: Inspirar</span>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">Repurposed content</div>
+      <h3>Escalar y diversificar</h3>
+      <p>Derivaciones del contenido original para otros formatos y plataformas. Recorte para ads verticales, YouTube Shorts o display.</p>
+      <span class="fw-tag">Objetivo: Escalar</span>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">Performance assets</div>
+      <h3>Convertir</h3>
+      <p>Versión optimizada para conversión. Creatividad con CTAs, overlay de precios, códigos de descuento, link shoppable.</p>
+      <span class="fw-tag">Objetivo: Convertir</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ SERVICIOS (deck slide 17) ══════════════════ -->
+<section id="servicios" class="section-pad s-cream">
+  <div class="section-head">
+    <span class="eyebrow"><span class="dot"></span>Servicios</span>
+    <h2>Seis disciplinas, un solo equipo</h2>
+    <p>De la estrategia al reporting — cubrimos cada etapa de una campaña de creadores.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Strategy</h3>
+      <ul>
+        <li>Research: benchmarks, social listening, rankings de influenciadores</li>
+        <li>Estrategia de influenciadores y estrategia creativa</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Discovery</h3>
+      <ul>
+        <li>Influencers / UGC / podcasts</li>
+        <li>Curación y descubrimiento de perfiles</li>
+        <li>Análisis y data para el mix de activación</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>Management</h3>
+      <ul>
+        <li>Negociación y contratación de perfiles</li>
+        <li>Coordinación y gestión de campaña</li>
+        <li>Castings de podcasts</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>Content y producción</h3>
+      <ul>
+        <li>Guías y guiones de campaña para creadores</li>
+        <li>Ediciones de reusable content</li>
+        <li>Producción de kits, podcasts y avatars / AI influencers</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3>Media / Performance</h3>
+      <ul>
+        <li>Estrategia de amplificación</li>
+        <li>Desarrollo de códigos y URLs únicos</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3>Reporting</h3>
+      <ul>
+        <li>Dashboard de reporting de campaña</li>
+        <li>Resultados por influenciador, contenido y campaña</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="packages-wrap">
+    <div class="section-head" style="margin-top:80px;">
+      <span class="eyebrow"><span class="dot"></span>Nuestros paquetes</span>
+      <h2>Tres niveles de servicio</h2>
+      <p>Cada paquete construye sobre el anterior — mismo principio en los tres: resultados medibles.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card">
+        <span class="package-tag">Paquete 01</span>
+        <h3>Activate</h3>
+        <p class="package-sub">Para clientes con estrategia definida que necesitan ejecución profesional.</p>
+        <ul class="service-list">
+          <li>Discovery y construcción de mix con Julius</li>
+          <li>Negociación y contratación de creadores</li>
+          <li>Coordinación de producción y entregables</li>
+          <li>Monitoreo y reporte post-campaña</li>
+        </ul>
+      </div>
+      <div class="package-card package-highlight">
+        <span class="package-tag">Paquete 02</span>
+        <h3>Accelerate</h3>
+        <p class="package-sub">Para clientes que necesitan planificación completa más ejecución integral.</p>
+        <p class="package-includes">Todo Activate, más:</p>
+        <ul class="service-list">
+          <li>Brief y definición de KPIs por campaña</li>
+          <li>Research y benchmarking de categoría</li>
+          <li>Estrategia de activación completa</li>
+        </ul>
+        <p class="package-addons">Add-ons disponibles: estrategia creativa y producción de contenido · amplificación en paid media</p>
+      </div>
+      <div class="package-card">
+        <span class="package-tag">Paquete 03 · Ciclo completo</span>
+        <h3>Amplify</h3>
+        <p class="package-sub">Marcas listas para el enfoque de creadores como performance assets, integrado con paid media.</p>
+        <p class="package-includes">Todo Accelerate, más:</p>
+        <ul class="service-list">
+          <li>Estrategia creativa incluida — producción de contenido para creadores (guiones, kits, podcasts y más); conceptos y storytelling por plataforma</li>
+          <li>Amplificación nativa — whitelisting, Spark Ads (TikTok), Partnership Ads (Meta)</li>
+          <li>Reporting vinculado a KPIs de negocio, no impresiones</li>
+          <li>Bonus de agencia por performance, activado al cumplir KPIs acordados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════ CASOS DE ÉXITO ══════════════════ -->
+<section id="casos" class="section-pad s-white">
+  <div class="section-head">
+    <span class="eyebrow"><span class="dot"></span>Casos de éxito</span>
+    <h2>Resultados por vertical</h2>
+    <p>Programas activos en consumo/CPG, retail y servicios.</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card case-1">
+      <span class="case-vertical">Consumo / CPG</span>
+      <div>
+        <div class="case-metric">—%</div>
+        <h4>Caso en preparación</h4>
+        <p class="case-desc">Espacio reservado para el primer caso documentado de esta vertical.</p>
+      </div>
+    </div>
+    <div class="case-card case-2">
+      <span class="case-vertical">Retail / E-commerce</span>
+      <div>
+        <div class="case-metric">—%</div>
+        <h4>Caso en preparación</h4>
+        <p class="case-desc">Espacio reservado para el primer caso documentado de esta vertical.</p>
+      </div>
+    </div>
+    <div class="case-card case-3">
+      <span class="case-vertical">Servicios</span>
+      <div>
+        <div class="case-metric">—%</div>
+        <h4>Caso en preparación</h4>
+        <p class="case-desc">Finanzas, salud, educación — espacio reservado para resultados reales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CONTACTO ══════════════════ -->
+<section id="contacto" class="section-pad s-cream">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <span class="eyebrow"><span class="dot"></span>Contacto</span>
+      <h2>Hablemos de tu próxima campaña</h2>
+      <p>Cuéntanos tu marca, tu vertical y tu objetivo. Te respondemos con una propuesta de creadores en menos de 48 horas.</p>
+      <div class="contact-detail">
+        <span><span class="lbl">Email</span> hola@lfc.ec</span>
+        <span><span class="lbl">Quito</span> Edificio Epiq, Piso 4 — Av. República, Quito 170528</span>
+        <span><span class="lbl">Guayaquil</span> Parque Empresarial Colón, Edif. Corporativo 3, Of. 504 — Av. Rodrigo Chávez</span>
+        <span><span class="lbl">Instagram</span> @lfc.ec</span>
+      </div>
+    </div>
+    <form class="form-card" onsubmit="event.preventDefault();">
+      <div class="form-row">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" placeholder="Tu nombre" required>
+      </div>
+      <div class="form-row">
+        <label for="marca">Marca</label>
+        <input id="marca" type="text" placeholder="Nombre de tu marca">
+      </div>
+      <div class="form-row">
+        <label for="vertical">Vertical</label>
+        <select id="vertical">
+          <option>Consumo / CPG</option>
+          <option>Retail / E-commerce</option>
+          <option>Servicios (finanzas, salud, educación)</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="mensaje">Cuéntanos tu objetivo</label>
+        <textarea id="mensaje" placeholder="¿Qué quieres lograr con creadores?"></textarea>
+      </div>
+      <button class="form-submit" type="submit">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="footer-mark"><svg viewBox="0 0 100 100" style="color:#ffffff"><use href="#lfc-mark" xlink:href="#lfc-mark"/></svg></div>
+    LFC
+  </div>
+  <div class="fine">© 2026 LFC — like, follow & connect. Quito, Ecuador.</div>
+</footer>
+
+</body>
+</html>
