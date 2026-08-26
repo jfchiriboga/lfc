@@ -480,7 +480,7 @@
       <h2>Hablemos de tu próxima campaña</h2>
       <p>Cuéntanos tu marca, tu vertical y tu objetivo. Te respondemos con una propuesta de creadores en menos de 48 horas.</p>
       <div class="contact-detail">
-        <span><span class="lbl">Email</span> hola@lfc.ec</span>
+        <span><span class="lbl">Email</span> hola@lfc.com.ec</span>
         <span><span class="lbl">Quito</span> Edificio Epiq, Piso 4 — Av. República, Quito 170528</span>
         <span><span class="lbl">Guayaquil</span> Parque Empresarial Colón, Edif. Corporativo 3, Of. 504 — Av. Rodrigo Chávez</span>
         <span><span class="lbl">Instagram</span> @lfc.ec</span>
@@ -551,7 +551,7 @@
     status.className = 'form-status';
 
     if(!isConfigured || !window.emailjs){
-      status.textContent = 'El formulario aún no está configurado. Escríbenos directo a hola@lfc.ec mientras tanto.';
+      status.textContent = 'El formulario aún no está configurado. Escríbenos directo a hola@lfc.com.ec mientras tanto.';
       status.className = 'form-status err';
       return;
     }
@@ -581,7 +581,7 @@
       })
       .catch(function(err){
         console.error('EmailJS error:', err);
-        status.textContent = 'No pudimos enviar tu mensaje. Escríbenos a hola@lfc.ec.';
+        status.textContent = 'No pudimos enviar tu mensaje. Escríbenos a hola@lfc.com.ec.';
         status.className = 'form-status err';
       })
       .finally(function(){
