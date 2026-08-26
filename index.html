@@ -179,50 +179,45 @@
   .fw-step p{font-size:14.5px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:16px;}
   .fw-tag{display:inline-block;font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;background:rgba(255,255,255,0.08);color:var(--magenta);}
 
-  /* ═══ SERVICIOS (deck slide 17 — real 6 categories) ═══ */
-  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  @media (max-width:900px){.services-grid{grid-template-columns:1fr;}}
-  .service-card{
-    background:#fff;border-radius:22px;padding:34px 28px;
-    border:1px solid rgba(61,0,48,0.06);
-    transition:transform .25s, box-shadow .25s;
+  /* ═══ PAQUETES (redesign — dark surface, numbered pills) ═══ */
+  .pkg-stack{display:flex;flex-direction:column;gap:64px;margin-top:16px;}
+  .pkg-block{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;
+    padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.08);
   }
-  .service-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px -14px rgba(61,0,48,0.18);}
-  .service-num{
+  .pkg-block:last-child{border-bottom:none;padding-bottom:0;}
+  @media (max-width:900px){.pkg-block{grid-template-columns:1fr;gap:28px;}}
+  .pkg-title{
+    font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:-0.03em;
+    font-size:clamp(44px,5.2vw,72px);line-height:0.95;margin-bottom:20px;
+    background:linear-gradient(100deg,var(--magenta) 0%,var(--orange) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .pkg-desc{font-size:16px;line-height:1.6;color:rgba(255,255,255,0.65);max-width:400px;}
+  .pkg-includes{
+    display:block;font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+    color:rgba(255,255,255,0.5);margin-bottom:16px;
+  }
+  .pkg-right{display:flex;flex-direction:column;gap:14px;}
+  .pkg-pill{
+    display:flex;align-items:center;gap:16px;
+    padding:18px 24px;border-radius:16px;
+    border:1.5px solid rgba(255,0,194,0.4);
+    font-size:14.5px;color:rgba(255,255,255,0.88);line-height:1.5;
+  }
+  .pkg-pill-num{
     font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;
-    color:var(--magenta);margin-bottom:16px;
+    color:var(--magenta);flex-shrink:0;
   }
-  .service-card h3{font-size:20px;margin-bottom:12px;}
-  .service-list{list-style:none;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px;line-height:1.5;}
-  .service-list li::before{content:'— ';color:var(--muted);}
-
-  /* ═══ PAQUETES ═══ */
-  .packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  @media (max-width:900px){.packages-grid{grid-template-columns:1fr;}}
-  .package-card{
-    background:#fff;border-radius:22px;padding:36px 30px;
-    border:1px solid rgba(61,0,48,0.06);
-    display:flex;flex-direction:column;
+  .pkg-addon-block{
+    margin-top:6px;padding:18px 22px;border-radius:16px;
+    border:1.5px dashed rgba(255,0,194,0.45);
+    display:flex;flex-direction:column;gap:4px;
   }
-  .package-highlight{
-    border:1.5px solid var(--magenta);
-    box-shadow:0 20px 46px -20px rgba(255,0,194,0.35);
-  }
-  .package-tag{
-    font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
-    color:var(--magenta);margin-bottom:14px;
-  }
-  .package-card h3{font-family:'Montserrat',sans-serif;font-size:26px;margin-bottom:10px;}
-  .package-sub{font-size:14.5px;color:var(--muted);line-height:1.55;margin-bottom:20px;}
-  .package-includes{
-    font-size:12.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
-    color:var(--ink);margin-bottom:12px;
-  }
-  .package-card .service-list{margin-bottom:6px;}
-  .package-addons{
-    margin-top:18px;padding-top:16px;border-top:1px solid rgba(61,0,48,0.08);
-    font-size:13px;color:var(--muted);font-style:italic;
-  }
+  .pkg-addon-block strong{font-size:14px;color:var(--magenta);}
+  .pkg-addon-block span{font-size:13.5px;color:rgba(255,255,255,0.6);}
+  .pkg-addon-block-orange{border-color:rgba(255,122,10,0.5);}
+  .pkg-addon-block-orange strong{color:var(--orange);}
 
   /* ═══ CASOS DE ÉXITO ═══ */
   .cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
@@ -282,7 +277,7 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .hero-mark{animation:none;}
-    .btn-white:hover,.form-submit:hover,.service-card:hover{transform:none;}
+    .btn-white:hover,.form-submit:hover{transform:none;}
   }
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
     outline:2px solid var(--magenta);outline-offset:2px;
@@ -330,7 +325,6 @@
 <!-- ══════════════════ POR QUÉ (stats — deck slide 4) ══════════════════ -->
 <section class="section-pad s-cream">
   <div class="section-head">
-    <span class="eyebrow"><span class="dot"></span>Por qué influencer marketing</span>
     <h2>Desde siempre confiamos en personas, no en anuncios</h2>
     <p>Ese comportamiento se refleja también en el contenido con influenciadores, que genera más engagement que la publicidad tradicional.</p>
   </div>
@@ -358,7 +352,6 @@
 <!-- ══════════════════ FRAMEWORK DE CONTENIDO (deck slide 8) ══════════════════ -->
 <section class="section-pad s-navy">
   <div class="section-head">
-    <span class="eyebrow"><span class="dot"></span>Nuestro enfoque</span>
     <h2>El contenido de los influenciadores como motor creativo y de performance</h2>
     <p>Una misma pieza, tres etapas — cada una con su propio objetivo dentro del funnel.</p>
   </div>
@@ -385,118 +378,69 @@
 </section>
 
 <!-- ══════════════════ SERVICIOS (deck slide 17) ══════════════════ -->
-<section id="servicios" class="section-pad s-cream">
+<section id="servicios" class="section-pad s-navy">
   <div class="section-head">
-    <span class="eyebrow"><span class="dot"></span>Servicios</span>
-    <h2>Seis disciplinas, un solo equipo</h2>
-    <p>De la estrategia al reporting — cubrimos cada etapa de una campaña de creadores.</p>
-  </div>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-num">01</div>
-      <h3>Strategy</h3>
-      <ul>
-        <li>Research: benchmarks, social listening, rankings de influenciadores</li>
-        <li>Estrategia de influenciadores y estrategia creativa</li>
-      </ul>
-    </div>
-    <div class="service-card">
-      <div class="service-num">02</div>
-      <h3>Discovery</h3>
-      <ul>
-        <li>Influencers / UGC / podcasts</li>
-        <li>Curación y descubrimiento de perfiles</li>
-        <li>Análisis y data para el mix de activación</li>
-      </ul>
-    </div>
-    <div class="service-card">
-      <div class="service-num">03</div>
-      <h3>Management</h3>
-      <ul>
-        <li>Negociación y contratación de perfiles</li>
-        <li>Coordinación y gestión de campaña</li>
-        <li>Castings de podcasts</li>
-      </ul>
-    </div>
-    <div class="service-card">
-      <div class="service-num">04</div>
-      <h3>Content y producción</h3>
-      <ul>
-        <li>Guías y guiones de campaña para creadores</li>
-        <li>Ediciones de reusable content</li>
-        <li>Producción de kits, podcasts y avatars / AI influencers</li>
-      </ul>
-    </div>
-    <div class="service-card">
-      <div class="service-num">05</div>
-      <h3>Media / Performance</h3>
-      <ul>
-        <li>Estrategia de amplificación</li>
-        <li>Desarrollo de códigos y URLs únicos</li>
-      </ul>
-    </div>
-    <div class="service-card">
-      <div class="service-num">06</div>
-      <h3>Reporting</h3>
-      <ul>
-        <li>Dashboard de reporting de campaña</li>
-        <li>Resultados por influenciador, contenido y campaña</li>
-      </ul>
-    </div>
+    <h2>Tres niveles de servicio</h2>
+    <p>Cada paquete construye sobre el anterior — mismo principio en los tres: resultados medibles.</p>
   </div>
 
-  <div class="packages-wrap">
-    <div class="section-head" style="margin-top:80px;">
-      <span class="eyebrow"><span class="dot"></span>Nuestros paquetes</span>
-      <h2>Tres niveles de servicio</h2>
-      <p>Cada paquete construye sobre el anterior — mismo principio en los tres: resultados medibles.</p>
-    </div>
-    <div class="packages-grid">
-      <div class="package-card">
-        <span class="package-tag">Paquete 01</span>
-        <h3>Activate</h3>
-        <p class="package-sub">Para clientes con estrategia definida que necesitan ejecución profesional.</p>
-        <ul class="service-list">
-          <li>Discovery y construcción de mix con Julius</li>
-          <li>Negociación y contratación de creadores</li>
-          <li>Coordinación de producción y entregables</li>
-          <li>Monitoreo y reporte post-campaña</li>
-        </ul>
-      </div>
-      <div class="package-card package-highlight">
-        <span class="package-tag">Paquete 02</span>
-        <h3>Accelerate</h3>
-        <p class="package-sub">Para clientes que necesitan planificación completa más ejecución integral.</p>
-        <p class="package-includes">Todo Activate, más:</p>
-        <ul class="service-list">
-          <li>Brief y definición de KPIs por campaña</li>
-          <li>Research y benchmarking de categoría</li>
-          <li>Estrategia de activación completa</li>
-        </ul>
-        <p class="package-addons">Add-ons disponibles: estrategia creativa y producción de contenido · amplificación en paid media</p>
-      </div>
-      <div class="package-card">
-        <span class="package-tag">Paquete 03 · Ciclo completo</span>
-        <h3>Amplify</h3>
-        <p class="package-sub">Marcas listas para el enfoque de creadores como performance assets, integrado con paid media.</p>
-        <p class="package-includes">Todo Accelerate, más:</p>
-        <ul class="service-list">
-          <li>Estrategia creativa incluida — producción de contenido para creadores (guiones, kits, podcasts y más); conceptos y storytelling por plataforma</li>
-          <li>Amplificación nativa — whitelisting, Spark Ads (TikTok), Partnership Ads (Meta)</li>
-          <li>Reporting vinculado a KPIs de negocio, no impresiones</li>
-          <li>Bonus de agencia por performance, activado al cumplir KPIs acordados</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <div class="pkg-stack">
 
+    <div class="pkg-block">
+      <div class="pkg-left">
+        <h3 class="pkg-title">Activate</h3>
+        <p class="pkg-desc">Para clientes con estrategia definida que necesitan ejecución profesional.</p>
+      </div>
+      <div class="pkg-right">
+        <div class="pkg-pill"><span class="pkg-pill-num">01</span><span>Discovery y construcción de mix con Julius</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">02</span><span>Negociación y contratación de creadores</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">03</span><span>Coordinación de producción y entregables</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">04</span><span>Monitoreo y reporte post-campaña</span></div>
+      </div>
+    </div>
+
+    <div class="pkg-block">
+      <div class="pkg-left">
+        <h3 class="pkg-title">Accelerate</h3>
+        <p class="pkg-desc">Para clientes que necesitan planificación completa más ejecución integral.</p>
+      </div>
+      <div class="pkg-right">
+        <span class="pkg-includes">Todo Activate, más</span>
+        <div class="pkg-pill"><span class="pkg-pill-num">05</span><span>Brief y definición de KPIs por campaña</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">06</span><span>Research y benchmarking de categoría</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">07</span><span>Estrategia de activación completa</span></div>
+        <div class="pkg-addon-block">
+          <strong>Add-on: Estrategia creativa</strong>
+          <span>Conceptos, storytelling y guiones por plataforma</span>
+        </div>
+        <div class="pkg-addon-block pkg-addon-block-orange">
+          <strong>Add-on: Amplificación paid media</strong>
+          <span>Whitelisting y pauta sobre contenido de creadores, vía Misiva</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-block">
+      <div class="pkg-left">
+        <h3 class="pkg-title">Amplify</h3>
+        <p class="pkg-desc">Marcas listas para el enfoque de creadores como performance assets, integrado con paid media.</p>
+      </div>
+      <div class="pkg-right">
+        <span class="pkg-includes">Todo Accelerate, más</span>
+        <div class="pkg-pill"><span class="pkg-pill-num">08</span><span>Estrategia creativa incluida — producción de contenido para creadores (guiones, kits, podcasts y más)</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">09</span><span>Amplificación nativa — whitelisting, Spark Ads (TikTok), Partnership Ads (Meta)</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">10</span><span>Reporting vinculado a KPIs de negocio, no impresiones</span></div>
+        <div class="pkg-pill"><span class="pkg-pill-num">11</span><span>Bonus de agencia por performance, activado al cumplir KPIs acordados</span></div>
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <!-- ══════════════════ CASOS DE ÉXITO ══════════════════ -->
 <section id="casos" class="section-pad s-white">
   <div class="section-head">
-    <span class="eyebrow"><span class="dot"></span>Casos de éxito</span>
-    <h2>Resultados por vertical</h2>
+    <h2>Resultados en las principales categorías</h2>
     <p>Programas activos en consumo/CPG, retail y servicios.</p>
   </div>
   <div class="cases-grid">
@@ -531,7 +475,6 @@
 <section id="contacto" class="section-pad s-cream">
   <div class="contact-wrap">
     <div class="contact-info">
-      <span class="eyebrow"><span class="dot"></span>Contacto</span>
       <h2>Hablemos de tu próxima campaña</h2>
       <p>Cuéntanos tu marca, tu vertical y tu objetivo. Te respondemos con una propuesta de creadores en menos de 48 horas.</p>
       <div class="contact-detail">
