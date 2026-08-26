@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
   :root{
     --magenta:#FF00C2;
@@ -264,6 +265,10 @@
     transition:transform .2s;
   }
   .form-submit:hover{transform:translateY(-2px);}
+  .form-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+  .form-status{margin-top:14px;font-size:13.5px;font-weight:600;min-height:18px;}
+  .form-status.ok{color:#1a7a3d;}
+  .form-status.err{color:#c0104a;}
 
   footer{
     background:var(--night2);color:rgba(255,255,255,0.6);
@@ -536,18 +541,18 @@
         <span><span class="lbl">Instagram</span> @lfc.ec</span>
       </div>
     </div>
-    <form class="form-card" onsubmit="event.preventDefault();">
+    <form id="lfc-contact-form" class="form-card">
       <div class="form-row">
         <label for="nombre">Nombre</label>
-        <input id="nombre" type="text" placeholder="Tu nombre" required>
+        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
       </div>
       <div class="form-row">
         <label for="marca">Marca</label>
-        <input id="marca" type="text" placeholder="Nombre de tu marca">
+        <input id="marca" name="marca" type="text" placeholder="Nombre de tu marca">
       </div>
       <div class="form-row">
         <label for="vertical">Vertical</label>
-        <select id="vertical">
+        <select id="vertical" name="vertical">
           <option>Consumo / CPG</option>
           <option>Retail / E-commerce</option>
           <option>Servicios (finanzas, salud, educación)</option>
@@ -556,9 +561,10 @@
       </div>
       <div class="form-row">
         <label for="mensaje">Cuéntanos tu objetivo</label>
-        <textarea id="mensaje" placeholder="¿Qué quieres lograr con creadores?"></textarea>
+        <textarea id="mensaje" name="mensaje" placeholder="¿Qué quieres lograr con creadores?"></textarea>
       </div>
       <button class="form-submit" type="submit">Enviar mensaje</button>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -571,5 +577,66 @@
   <div class="fine">© 2026 LFC — like, follow & connect. Quito, Ecuador.</div>
 </footer>
 
+<script>
+(function(){
+  var EMAILJS_PUBLIC_KEY = 'LbXMVJEfL-znOe0DH';
+  var EMAILJS_SERVICE_ID = 'service_q6ckzt8';
+  var EMAILJS_TEMPLATE_ID = 'template_8orpoya';
+
+  var form = document.getElementById('lfc-contact-form');
+  var status = document.getElementById('form-status');
+  var btn = form.querySelector('.form-submit');
+
+  var isConfigured =
+    EMAILJS_PUBLIC_KEY.indexOf('_HERE') === -1 &&
+    EMAILJS_SERVICE_ID.indexOf('_HERE') === -1 &&
+    EMAILJS_TEMPLATE_ID.indexOf('_HERE') === -1;
+
+  if(isConfigured && window.emailjs){
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.textContent = '';
+    status.className = 'form-status';
+
+    if(!isConfigured || !window.emailjs){
+      status.textContent = 'El formulario aún no está configurado. Escríbenos directo a hola@lfc.ec mientras tanto.';
+      status.className = 'form-status err';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    var fd = new FormData(form);
+    var templateParams = {
+      name: fd.get('nombre') || '',
+      time: new Date().toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' }),
+      message:
+        'Marca: ' + (fd.get('marca') || '—') + '\n' +
+        'Vertical: ' + (fd.get('vertical') || '—') + '\n\n' +
+        (fd.get('mensaje') || '')
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+      .then(function(){
+        status.textContent = 'Gracias — te respondemos en menos de 48 horas.';
+        status.className = 'form-status ok';
+        form.reset();
+      })
+      .catch(function(err){
+        console.error('EmailJS error:', err);
+        status.textContent = 'No pudimos enviar tu mensaje. Escríbenos a hola@lfc.ec.';
+        status.className = 'form-status err';
+      })
+      .finally(function(){
+        btn.disabled = false;
+        btn.textContent = 'Enviar mensaje';
+      });
+  });
+})();
+</script>
 </body>
 </html>
